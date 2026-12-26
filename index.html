@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nicoleta // Junior SOC Analyst — Portfolio Cybersecurity</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js per i grafici interattivi stile Grafana/Wazuh -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        soc: {
+                            bg: '#0b0f19',
+                            card: '#111827',
+                            cardHover: '#161f33',
+                            border: '#1f2937',
+                            cyan: '#06b6d4',
+                            violet: '#8b5cf6',
+                            up: '#10b981',
+                            warn: '#f59e0b',
+                            alert: '#ef4444'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0b0f19;
+            color: #e5e7eb;
+            overflow-x: hidden;
+        }
+        /* Griglia tecnica sottile di sfondo */
+        .bg-cyber-grid {
+            background-size: 42px 42px;
+            background-image:
+                linear-gradient(to right, rgba(31, 41, 55, 0.25) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(31, 41, 55, 0.25) 1px, transparent 1px);
+        }
+        .glow-cyan {
+            box-shadow: 0 0 22px rgba(6, 182, 212, 0.16);
+        }
+        .glow-violet {
+            box-shadow: 0 0 22px rgba(139, 92, 246, 0.18);
+        }
+        .node-active {
+            border-color: #06b6d4 !important;
+            box-shadow: 0 0 0 2px rgba(6, 182, 212, 0.35), 0 0 25px rgba(6, 182, 212, 0.25) !important;
+        }
+        .flow-highlight-1 {
+            border-color: #06b6d4 !important;
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.35) !important;
+        }
+        .flow-highlight-2 {
+            border-color: #f59e0b !important;
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.35) !important;
+        }
+        .flow-highlight-3 {
+            border-color: #8b5cf6 !important;
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.35) !important;
+        }
+        .pulse-up {
+            animation: pulseGreen 2s infinite;
+        }
+        @keyframes pulseGreen {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+        /* Scrollbar personalizzata */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #0b0f19; }
+        ::-webkit-scrollbar-thumb { background: #1f2937; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #06b6d4; }
+    </style>
+</head>
+<body class="bg-cyber-grid antialiased selection:bg-soc-cyan selection:text-soc-bg">
+
+    <!-- 1. NAVBAR FISSA -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-soc-bg/90 backdrop-blur-md border-b border-soc-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#chi-sono" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-lg bg-soc-card border border-soc-cyan/40 flex items-center justify-center group-hover:glow-cyan transition-all">
+                    <i data-lucide="shield-check" class="w-5 h-5 text-soc-cyan"></i>
+                </div>
+                <span class="font-mono font-bold text-sm sm:text-base tracking-tight text-white">
+                    Nicoleta <span class="text-soc-cyan">// SOC L1</span>
+                </span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden lg:flex items-center gap-5 text-xs xl:text-sm font-medium text-gray-300">
+                <a href="#chi-sono" class="hover:text-soc-cyan transition-colors">Chi Sono</a>
+                <a href="#diario-metriche" class="hover:text-soc-cyan transition-colors">Diario & Metriche</a>
+                <a href="#architettura" class="hover:text-soc-cyan transition-colors">Architettura</a>
+                <a href="#percorso-lab" class="hover:text-soc-cyan transition-colors">Percorso Lab</a>
+                <a href="#caso-studio" class="hover:text-soc-cyan transition-colors">Caso Studio MITRE</a>
+                <a href="#dashboard-soc" class="hover:text-soc-cyan transition-colors">Dashboard SOC</a>
+                <a href="#competenze" class="hover:text-soc-cyan transition-colors">Competenze</a>
+                <a href="#contatti" class="px-3.5 py-1.5 rounded-lg bg-soc-cyan/10 text-soc-cyan border border-soc-cyan/30 hover:bg-soc-cyan hover:text-soc-bg transition-all font-mono text-xs font-semibold">
+                    Contatti
+                </a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" aria-label="Apri menu" class="lg:hidden p-2 rounded-lg text-gray-300 hover:bg-soc-card focus:outline-none">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-soc-card border-b border-soc-border px-4 py-4 space-y-2.5 text-sm">
+            <a href="#chi-sono" class="block py-1 text-gray-300 hover:text-soc-cyan mobile-link">Chi Sono</a>
+            <a href="#diario-metriche" class="block py-1 text-gray-300 hover:text-soc-cyan mobile-link">Diario & Metriche</a>
+            <a href="#architettura" class="block py-1 text-gray-300 hover:text-soc-cyan mobile-link">Architettura</a>
+            <a href="#percorso-lab" class="block py-1 text-gray-300 hover:text-soc-cyan mobile-link">Percorso Lab</a>
+            <a href="#caso-studio" class="block py-1 text-gray-300 hover:text-soc-cyan mobile-link">Caso Studio MITRE</a>
+            <a href="#dashboard-soc" class="block py-1 text-gray-300 hover:text-soc-cyan mobile-link">Dashboard SOC</a>
+            <a href="#competenze" class="block py-1 text-gray-300 hover:text-soc-cyan mobile-link">Competenze</a>
+            <a href="#contatti" class="block py-1 text-soc-cyan font-mono font-semibold mobile-link">Contatti</a>
+        </div>
+    </header>
+
+    <main class="pt-16">
+
+        <!-- 2. HERO SECTION -->
+        <section id="chi-sono" class="relative py-20 lg:py-28 px-4 sm:px-6 lg:px-8 overflow-hidden">
+            <!-- Luci ambientali discrete -->
+            <div class="absolute top-12 left-1/2 -translate-x-1/2 w-[540px] h-[340px] bg-soc-cyan/10 rounded-full blur-[120px] pointer-events-none"></div>
+            <div class="absolute bottom-0 right-1/4 w-[320px] h-[240px] bg-soc-violet/10 rounded-full blur-[110px] pointer-events-none"></div>
+
+            <div class="max-w-5xl mx-auto text-center relative z-10">
+                <!-- Privacy-First Badge -->
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-soc-card/90 border border-soc-up/40 text-soc-up text-xs font-mono mb-6">
+                    <span class="w-2 h-2 rounded-full bg-soc-up pulse-up"></span>
+                    Privacy-First • Indirizzi IP e dati sensibili oscurati (Data Masking)
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-4">
+                    Nicoleta
+                </h1>
+
+                <p class="text-lg sm:text-2xl font-mono text-transparent bg-clip-text bg-gradient-to-r from-soc-cyan via-sky-300 to-soc-violet font-semibold mb-6">
+                    Junior SOC Analyst | Monitoraggio SIEM, Hardening & Incident Triage L1
+                </p>
+
+                <!-- Info Badges -->
+                <div class="flex flex-wrap items-center justify-center gap-2.5 mb-8">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-soc-card border border-soc-border text-gray-300 text-xs font-mono">
+                        <i data-lucide="map-pin" class="w-3.5 h-3.5 text-soc-cyan"></i>
+                        Roma, Italia
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-soc-card border border-soc-cyan/40 text-soc-cyan text-xs font-mono">
+                        <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                        CompTIA Security+
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-soc-card border border-soc-violet/40 text-violet-300 text-xs font-mono">
+                        <i data-lucide="briefcase" class="w-3.5 h-3.5"></i>
+                        Tirocinio SOC L1 • Italpol Vigilanza
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-soc-card border border-soc-border text-gray-300 text-xs font-mono">
+                        <i data-lucide="lock" class="w-3.5 h-3.5 text-soc-up"></i>
+                        Data-Masked Portfolio
+                    </span>
+                </div>
+
+                <p class="max-w-3xl mx-auto text-gray-400 text-base sm:text-lg leading-relaxed mb-10">
+                    Analista focalizzata sulla sicurezza difensiva, sul monitoraggio continuo e sul triage degli incidenti di primo livello. Il mio metodo operativo unisce <strong class="text-white">difesa in profondità</strong>, <strong class="text-white">verifica rigorosa nei log</strong> e <strong class="text-white">documentazione tracciabile</strong>: ogni configurazione, regola firewall o alert SIEM viene validato con evidenze concrete e sanificato nel rispetto della privacy.
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#dashboard-soc" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-soc-cyan text-soc-bg font-bold text-sm sm:text-base hover:bg-cyan-400 transition-all flex items-center justify-center gap-2 shadow-lg shadow-soc-cyan/20">
+                        <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+                        Esplora la Dashboard SOC
+                    </a>
+                    <a href="#architettura" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-soc-card border border-soc-border text-white font-semibold text-sm sm:text-base hover:border-soc-cyan/60 hover:bg-soc-cardHover transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="network" class="w-5 h-5 text-soc-cyan"></i>
+                        Vedi Architettura di Rete
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. METODOLOGIA & METRICHE DEL DIARIO DI LABORATORIO -->
+        <section id="diario-metriche" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="font-mono text-xs uppercase tracking-widest text-soc-cyan">Tracciabilità & Evidenze</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Metodologia & Metriche del Diario di Laboratorio</h2>
+                <p class="text-gray-400 mt-3 max-w-2xl mx-auto text-sm sm:text-base">
+                    Dati reali estratti dal <span class="font-mono text-soc-cyan">Diario di Laboratorio SOC L1</span>: ogni intervento è stato pianificato, verificato nei log e documentato senza esporre credenziali in chiaro.
+                </p>
+            </div>
+
+            <!-- 6 Metric Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-10">
+                <div class="bg-soc-card border border-soc-border hover:border-soc-cyan/50 rounded-xl p-6 transition-all relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-soc-cyan"></div>
+                    <div class="flex items-center justify-between text-xs font-mono text-gray-400 mb-2">
+                        <span>LOGBOOK LAB</span>
+                        <i data-lucide="list-checks" class="w-4 h-4 text-soc-cyan"></i>
+                    </div>
+                    <div class="text-4xl font-mono font-bold text-white">224</div>
+                    <div class="text-sm font-medium text-gray-300 mt-1">Passi Operativi Registrati</div>
+                    <p class="text-xs text-gray-500 mt-1">Tracciamento cronologico completo dal giorno 1 alla chiusura.</p>
+                </div>
+
+                <div class="bg-soc-card border border-soc-border hover:border-soc-up/50 rounded-xl p-6 transition-all relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-soc-up"></div>
+                    <div class="flex items-center justify-between text-xs font-mono text-gray-400 mb-2">
+                        <span>VERIFICA POSITIVA</span>
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-soc-up"></i>
+                    </div>
+                    <div class="text-4xl font-mono font-bold text-soc-up">184</div>
+                    <div class="text-sm font-medium text-gray-300 mt-1">Esiti Verificati OK</div>
+                    <p class="text-xs text-gray-500 mt-1">Validati con prova documentale e riscontro nei log di sistema.</p>
+                </div>
+
+                <div class="bg-soc-card border border-soc-border hover:border-soc-violet/50 rounded-xl p-6 transition-all relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-soc-violet"></div>
+                    <div class="flex items-center justify-between text-xs font-mono text-gray-400 mb-2">
+                        <span>EV-001 → EV-184</span>
+                        <i data-lucide="file-lock-2" class="w-4 h-4 text-soc-violet"></i>
+                    </div>
+                    <div class="text-4xl font-mono font-bold text-white">184</div>
+                    <div class="text-sm font-medium text-gray-300 mt-1">Evidenze Raccolte</div>
+                    <p class="text-xs text-gray-500 mt-1">Data masking applicato e zero credenziali in chiaro.</p>
+                </div>
+
+                <div class="bg-soc-card border border-soc-border hover:border-blue-400/50 rounded-xl p-6 transition-all relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-blue-500"></div>
+                    <div class="flex items-center justify-between text-xs font-mono text-gray-400 mb-2">
+                        <span>ACTIVE DIRECTORY</span>
+                        <i data-lucide="users" class="w-4 h-4 text-blue-400"></i>
+                    </div>
+                    <div class="text-4xl font-mono font-bold text-white">38 <span class="text-xl text-gray-500">/ 41</span></div>
+                    <div class="text-sm font-medium text-gray-300 mt-1">Task AD Completati</div>
+                    <p class="text-xs text-gray-500 mt-1">Replica DC01/DC02, OU, GPO, permessi NTFS e ABE.</p>
+                </div>
+
+                <div class="bg-soc-card border border-soc-border hover:border-soc-warn/50 rounded-xl p-6 transition-all relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-soc-warn"></div>
+                    <div class="flex items-center justify-between text-xs font-mono text-gray-400 mb-2">
+                        <span>TROUBLESHOOTING</span>
+                        <i data-lucide="bug" class="w-4 h-4 text-soc-warn"></i>
+                    </div>
+                    <div class="text-4xl font-mono font-bold text-soc-warn">28</div>
+                    <div class="text-sm font-medium text-gray-300 mt-1">Anomalie Diagnosticate</div>
+                    <p class="text-xs text-gray-500 mt-1">Analisi root-cause su rete, DNS, NTP, RAM e inoltro log.</p>
+                </div>
+
+                <div class="bg-soc-card border border-soc-border hover:border-soc-cyan/50 rounded-xl p-6 transition-all relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-teal-400"></div>
+                    <div class="flex items-center justify-between text-xs font-mono text-gray-400 mb-2">
+                        <span>GPO AUDIT POLICY</span>
+                        <i data-lucide="eye" class="w-4 h-4 text-teal-400"></i>
+                    </div>
+                    <div class="text-4xl font-mono font-bold text-white">17</div>
+                    <div class="text-sm font-medium text-gray-300 mt-1">Sottocategorie Audit Avanzato</div>
+                    <p class="text-xs text-gray-500 mt-1">Configurate via GPO sui Domain Controller per telemetria SIEM.</p>
+                </div>
+            </div>
+
+            <!-- Box Metodo Operativo L1 (4 Step) -->
+            <div class="bg-soc-card border border-soc-cyan/30 rounded-2xl p-6 sm:p-8 glow-cyan">
+                <div class="flex items-center gap-2.5 mb-6">
+                    <i data-lucide="workflow" class="w-5 h-5 text-soc-cyan"></i>
+                    <h3 class="font-mono font-bold text-white text-sm sm:text-base uppercase tracking-wider">Metodo Operativo L1</h3>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-soc-bg/80 border border-soc-border rounded-xl p-4 relative">
+                        <span class="font-mono text-xs text-soc-cyan font-bold">STEP 01</span>
+                        <h4 class="font-bold text-white text-sm mt-1">Previsione verificabile</h4>
+                        <p class="text-xs text-gray-400 mt-1.5">Definizione del risultato atteso e preparazione del rollback (backup/snapshot) prima di ogni modifica.</p>
+                    </div>
+                    <div class="bg-soc-bg/80 border border-soc-border rounded-xl p-4 relative">
+                        <span class="font-mono text-xs text-soc-violet font-bold">STEP 02</span>
+                        <h4 class="font-bold text-white text-sm mt-1">Esecuzione controllata</h4>
+                        <p class="text-xs text-gray-400 mt-1.5">Applicazione graduale per livelli (fisico → rete → firewall → host) in ambiente isolato.</p>
+                    </div>
+                    <div class="bg-soc-bg/80 border border-soc-border rounded-xl p-4 relative">
+                        <span class="font-mono text-xs text-soc-warn font-bold">STEP 03</span>
+                        <h4 class="font-bold text-white text-sm mt-1">Verifica nei log</h4>
+                        <p class="text-xs text-gray-400 mt-1.5">Conferma sui log del firewall pfSense, Event Viewer Windows e dashboard SIEM Wazuh.</p>
+                    </div>
+                    <div class="bg-soc-bg/80 border border-soc-border rounded-xl p-4 relative">
+                        <span class="font-mono text-xs text-soc-up font-bold">STEP 04</span>
+                        <h4 class="font-bold text-white text-sm mt-1">Evidenza & Data Masking</h4>
+                        <p class="text-xs text-gray-400 mt-1.5">Archiviazione dell'evidenza (EV-xxx) con oscuramento di IP, credenziali e dati sensibili.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. ARCHITETTURA DI RETE DEL LABORATORIO (INTERATTIVA & DATA-MASKED) -->
+        <section id="architettura" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="font-mono text-xs uppercase tracking-widest text-soc-cyan">Segmentazione & Flussi Log</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Architettura di Rete del Laboratorio</h2>
+                <p class="text-gray-400 mt-3 max-w-2xl mx-auto text-sm sm:text-base">
+                    Clicca sui nodi per ispezionare ruoli e controlli di sicurezza, oppure attiva i pulsanti per evidenziare i <strong class="text-white">3 flussi di log</strong> verso il SIEM.
+                </p>
+            </div>
+
+            <!-- Toggle Flussi di Log -->
+            <div class="flex flex-wrap items-center justify-center gap-3 mb-8">
+                <button onclick="highlightFlow(1)" id="flow-btn-1" class="px-4 py-2 rounded-lg bg-soc-card border border-soc-border hover:border-soc-cyan text-xs font-mono text-gray-300 transition-all flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-soc-cyan"></span>
+                    Flusso 1: Agent Windows → Wazuh (TCP 1514/1515)
+                </button>
+                <button onclick="highlightFlow(2)" id="flow-btn-2" class="px-4 py-2 rounded-lg bg-soc-card border border-soc-border hover:border-soc-warn text-xs font-mono text-gray-300 transition-all flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-soc-warn"></span>
+                    Flusso 2: pfSense → Syslog Relay (UDP 514)
+                </button>
+                <button onclick="highlightFlow(3)" id="flow-btn-3" class="px-4 py-2 rounded-lg bg-soc-card border border-soc-border hover:border-soc-violet text-xs font-mono text-gray-300 transition-all flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-soc-violet"></span>
+                    Flusso 3: Syslog Relay → Wazuh (TCP 514)
+                </button>
+                <button onclick="highlightFlow(0)" class="px-3 py-2 rounded-lg bg-soc-bg border border-soc-border hover:text-white text-xs font-mono text-gray-400 transition-all">
+                    Reset Flussi
+                </button>
+            </div>
+
+            <!-- Schema Interattivo -->
+            <div class="bg-soc-card border border-soc-border rounded-2xl p-6 sm:p-8 shadow-2xl">
+                <div class="flex flex-col items-center space-y-6">
+
+                    <!-- Perimetro WAN -->
+                    <div id="node-wan" onclick="selectArchNode('wan')" class="arch-node cursor-pointer w-full max-w-xs bg-soc-bg border border-gray-700 hover:border-soc-cyan rounded-xl p-4 text-center transition-all">
+                        <div class="flex items-center justify-center gap-2 text-xs font-mono text-sky-400 mb-1">
+                            <i data-lucide="globe" class="w-4 h-4"></i>
+                            <span>PERIMETRO / WAN</span>
+                        </div>
+                        <div class="font-bold text-white">Router 4G Uplink</div>
+                        <div class="font-mono text-xs text-gray-400 mt-1">[SUBNET-WAN] • [IP-MASKED]</div>
+                    </div>
+
+                    <div class="h-5 w-0.5 bg-gray-600"></div>
+
+                    <!-- Firewall pfSense -->
+                    <div id="node-fw" onclick="selectArchNode('fw')" class="arch-node cursor-pointer w-full max-w-lg bg-[#101b2d] border-2 border-soc-cyan/60 hover:border-soc-cyan rounded-xl p-5 text-center transition-all">
+                        <div class="flex items-center justify-center gap-2 text-xs font-mono text-soc-cyan mb-1">
+                            <i data-lucide="flame" class="w-4 h-4"></i>
+                            <span>FIREWALL PERIMETRALE STATEFUL</span>
+                        </div>
+                        <div class="text-lg font-bold text-white">pfSense 2.8.1 [FW-PERIMETER]</div>
+                        <div class="flex flex-wrap justify-center gap-2 mt-3 font-mono text-[11px]">
+                            <span class="px-2 py-0.5 rounded bg-soc-bg border border-soc-border text-gray-300">Gateway & DNS</span>
+                            <span class="px-2 py-0.5 rounded bg-soc-bg border border-soc-border text-soc-up">DHCP Centralizzato</span>
+                            <span class="px-2 py-0.5 rounded bg-soc-bg border border-soc-border text-violet-300">VPN [VPN-TUNNEL]</span>
+                        </div>
+                    </div>
+
+                    <!-- Zone LAN & Server -->
+                    <div class="w-full grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2">
+
+                        <!-- Zona LAN Operativa -->
+                        <div class="bg-soc-bg/70 border border-dashed border-soc-up/50 rounded-xl p-5">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="font-mono text-xs font-semibold text-soc-up flex items-center gap-1.5">
+                                    <i data-lucide="monitor" class="w-4 h-4"></i>
+                                    ZONA LAN OPERATIVA [SUBNET-LAN]
+                                </span>
+                                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-soc-up/10 text-soc-up border border-soc-up/30">lab.internal</span>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div id="node-ep1" onclick="selectArchNode('ep1')" class="arch-node cursor-pointer bg-soc-card border border-soc-border hover:border-soc-cyan rounded-xl p-4 transition-all">
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-bold text-white text-sm">ENDPOINT-01</span>
+                                        <span class="w-2 h-2 rounded-full bg-soc-up"></span>
+                                    </div>
+                                    <div class="font-mono text-[11px] text-gray-400 mt-1">Windows 11 Pro • [IP-MASKED]</div>
+                                    <div class="mt-2.5 flex flex-wrap gap-1.5 font-mono text-[10px]">
+                                        <span class="px-2 py-0.5 rounded bg-soc-cyan/10 text-soc-cyan">Wazuh Agent</span>
+                                        <span class="px-2 py-0.5 rounded bg-gray-800 text-gray-300">GPO HR/IT</span>
+                                    </div>
+                                </div>
+
+                                <div id="node-ep2" onclick="selectArchNode('ep2')" class="arch-node cursor-pointer bg-soc-card border border-soc-border hover:border-soc-cyan rounded-xl p-4 transition-all">
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-bold text-white text-sm">ENDPOINT-02</span>
+                                        <span class="w-2 h-2 rounded-full bg-soc-up"></span>
+                                    </div>
+                                    <div class="font-mono text-[11px] text-gray-400 mt-1">Windows 11 Pro • [IP-MASKED]</div>
+                                    <div class="mt-2.5 flex flex-wrap gap-1.5 font-mono text-[10px]">
+                                        <span class="px-2 py-0.5 rounded bg-soc-cyan/10 text-soc-cyan">Wazuh Agent</span>
+                                        <span class="px-2 py-0.5 rounded bg-orange-500/15 text-orange-300">Grafana [DASHBOARD-NODE]</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Zona Server Isolata -->
+                        <div class="bg-soc-bg/70 border border-dashed border-soc-violet/50 rounded-xl p-5">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="font-mono text-xs font-semibold text-violet-300 flex items-center gap-1.5">
+                                    <i data-lucide="server" class="w-4 h-4"></i>
+                                    ZONA SERVER ISOLATA [SUBNET-SERVER]
+                                </span>
+                                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-soc-violet/15 text-violet-300 border border-soc-violet/30">Proxmox VE 9.2.21 • vmbr0 • 16GB</span>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div id="node-dc1" onclick="selectArchNode('dc1')" class="arch-node cursor-pointer bg-soc-card border border-soc-border hover:border-soc-violet rounded-xl p-3.5 transition-all">
+                                    <div class="font-bold text-white text-sm">DC01 (Primary DC)</div>
+                                    <div class="font-mono text-[10px] text-gray-400 mt-0.5">Win Server 2022 • [IP-MASKED]</div>
+                                    <div class="text-[10px] font-mono text-blue-300 mt-1.5">AD DS • DNS • 5 FSMO • SMB</div>
+                                </div>
+
+                                <div id="node-dc2" onclick="selectArchNode('dc2')" class="arch-node cursor-pointer bg-soc-card border border-soc-border hover:border-soc-violet rounded-xl p-3.5 transition-all">
+                                    <div class="font-bold text-white text-sm">DC02 (Additional DC)</div>
+                                    <div class="font-mono text-[10px] text-gray-400 mt-0.5">Replica AD DS • [IP-MASKED]</div>
+                                    <div class="text-[10px] font-mono text-gray-400 mt-1.5">Replica bidirezionale • DNS</div>
+                                </div>
+
+                                <div id="node-siem" onclick="selectArchNode('siem')" class="arch-node cursor-pointer bg-soc-card border border-soc-border hover:border-soc-cyan rounded-xl p-3.5 transition-all">
+                                    <div class="font-bold text-white text-sm">SIEM-NODE (Wazuh 4.14)</div>
+                                    <div class="font-mono text-[10px] text-soc-cyan mt-0.5">Ubuntu 24.04 • [IP-MASKED]</div>
+                                    <div class="text-[10px] font-mono text-gray-300 mt-1.5">Manager • OpenSearch • UI</div>
+                                </div>
+
+                                <div id="node-syslog" onclick="selectArchNode('syslog')" class="arch-node cursor-pointer bg-soc-card border border-soc-border hover:border-soc-warn rounded-xl p-3.5 transition-all">
+                                    <div class="font-bold text-white text-sm">SYSLOG-RELAY</div>
+                                    <div class="font-mono text-[10px] text-soc-warn mt-0.5">VM rsyslog • [IP-MASKED]</div>
+                                    <div class="text-[10px] font-mono text-gray-300 mt-1.5">UDP 514 → TCP 514 (Queue)</div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Pannello Dettagli Nodo Selezionato -->
+                    <div class="w-full bg-soc-bg border border-soc-cyan/40 rounded-xl p-5 flex flex-col sm:flex-row sm:items-start gap-4">
+                        <div class="w-10 h-10 rounded-lg bg-soc-cyan/10 border border-soc-cyan/30 flex items-center justify-center shrink-0">
+                            <i data-lucide="cpu" class="w-5 h-5 text-soc-cyan"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h3 id="arch-detail-title" class="font-mono font-bold text-white text-sm sm:text-base">Seleziona un nodo dell'architettura</h3>
+                                <span id="arch-detail-badge" class="px-2 py-0.5 rounded bg-soc-card border border-soc-border font-mono text-[11px] text-soc-cyan">[IP-MASKED]</span>
+                            </div>
+                            <p id="arch-detail-desc" class="text-gray-300 text-xs sm:text-sm mt-1.5 leading-relaxed">
+                                Clicca su qualsiasi apparato o VM nello schema qui sopra per visualizzare il ruolo nel laboratorio, i controlli di sicurezza implementati e i flussi di rete autorizzati.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. PERCORSO DEL TIROCINIO PASSO PER PASSO -->
+        <section id="percorso-lab" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="font-mono text-xs uppercase tracking-widest text-soc-cyan">28 Settembre – 14 Ottobre 2026</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Percorso del Tirocinio Passo per Passo</h2>
+                <p class="text-gray-400 mt-3 text-sm sm:text-base">Filtra le giornate per ambito tecnico e consulta i risultati verificati sul campo.</p>
+            </div>
+
+            <!-- Filtri Categoria Timeline -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5 mb-10">
+                <button onclick="filterTimeline('all', this)" class="tl-filter px-4 py-2 rounded-lg text-xs font-mono font-semibold bg-soc-cyan text-soc-bg transition-all">Tutti</button>
+                <button onclick="filterTimeline('rete', this)" class="tl-filter px-4 py-2 rounded-lg text-xs font-mono bg-soc-card border border-soc-border text-gray-300 hover:border-soc-cyan transition-all">Rete & Firewall</button>
+                <button onclick="filterTimeline('virt', this)" class="tl-filter px-4 py-2 rounded-lg text-xs font-mono bg-soc-card border border-soc-border text-gray-300 hover:border-soc-violet transition-all">Virtualizzazione & AD</button>
+                <button onclick="filterTimeline('siem', this)" class="tl-filter px-4 py-2 rounded-lg text-xs font-mono bg-soc-card border border-soc-border text-gray-300 hover:border-soc-up transition-all">SIEM & Detection</button>
+                <button onclick="filterTimeline('dash', this)" class="tl-filter px-4 py-2 rounded-lg text-xs font-mono bg-soc-card border border-soc-border text-gray-300 hover:border-soc-warn transition-all">Dashboard</button>
+            </div>
+
+            <!-- Timeline Grid -->
+            <div id="timeline-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- 28/09 -->
+                <article class="tl-item bg-soc-card border border-soc-border rounded-xl p-5 hover:border-soc-cyan/50 transition-all" data-cat="rete">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-soc-cyan/10 text-soc-cyan">28/09</span>
+                        <span class="font-mono text-[10px] text-gray-400">Rete & Firewall</span>
+                    </div>
+                    <h3 class="font-bold text-white text-base mb-2">Base di partenza</h3>
+                    <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">Setup postazioni Windows da zero, installazione pfSense, DHCP centralizzato e troubleshooting L1 su errore <em>no carrier</em> porta WAN.</p>
+                </article>
+
+                <!-- 30/09 -->
+                <article class="tl-item bg-soc-card border border-soc-border rounded-xl p-5 hover:border-soc-cyan/50 transition-all" data-cat="rete">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-soc-cyan/10 text-soc-cyan">30/09</span>
+                        <span class="font-mono text-[10px] text-gray-400">Rete & Firewall</span>
+                    </div>
+                    <h3 class="font-bold text-white text-base mb-2">Segmentazione e DNS</h3>
+                    <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">Separazione [SUBNET-LAN] e [SUBNET-SERVER], 3 regole firewall core (DNS, blocco SERVER→LAN, uscita aggiornamenti) e sincronizzazione NTP per Active Directory.</p>
+                </article>
+
+                <!-- 01/10 -->
+                <article class="tl-item bg-soc-card border border-soc-border rounded-xl p-5 hover:border-soc-violet/50 transition-all" data-cat="virt">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-soc-violet/15 text-violet-300">01/10</span>
+                        <span class="font-mono text-[10px] text-gray-400">Virtualizzazione & AD</span>
+                    </div>
+                    <h3 class="font-bold text-white text-base mb-2">Backup & Upgrade Proxmox</h3>
+                    <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">Backup 4 VM verificati con checksum SHA-256, snapshot ZFS ricorsivo di rollback e upgrade Proxmox VE da 8.4.21 a 9.2.21 con zero errori bloccanti.</p>
+                </article>
+
+                <!-- 05/10 -->
+                <article class="tl-item bg-soc-card border border-soc-border rounded-xl p-5 hover:border-soc-violet/50 transition-all" data-cat="virt">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-soc-violet/15 text-violet-300">05/10</span>
+                        <span class="font-mono text-[10px] text-gray-400">Virtualizzazione & AD</span>
+                    </div>
+                    <h3 class="font-bold text-white text-base mb-2">Provisioning Domain Controller</h3>
+                    <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">ISO Windows Server 2022 verificata SHA-256, driver VirtIO, creazione DC01 e DC02 e ripristino default route su pfSense dopo cambio linea internet.</p>
+                </article>
+
+                <!-- 06/10 -->
+                <article class="tl-item bg-soc-card border border-soc-border rounded-xl p-5 hover:border-soc-violet/50 transition-all" data-cat="virt">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-soc-violet/15 text-violet-300">06/10</span>
+                        <span class="font-mono text-[10px] text-gray-400">Virtualizzazione & AD</span>
+                    </div>
+                    <h3 class="font-bold text-white text-base mb-2">Dominio Active Directory</h3>
+                    <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">Promozione DC01 e DC02 in replica bidirezionale (dominio <span class="font-mono text-gray-300">lab.internal</span>), DNS integrato, 5 ruoli FSMO, OU, gruppi HR/IT, Cestino AD e prima GPO.</p>
+                </article>
+
+                <!-- 07/10 -->
+                <article class="tl-item bg-soc-card border border-soc-border rounded-xl p-5 hover:border-soc-up/50 transition-all" data-cat="siem">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-soc-up/15 text-soc-up">07/10</span>
+                        <span class="font-mono text-[10px] text-gray-400">SIEM & Detection</span>
+                    </div>
+                    <h3 class="font-bold text-white text-base mb-2">Join Dominio, NTFS/ABE & SIEM</h3>
+                    <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">Test GPO differenziate HR/IT, cartella condivisa con permessi NTFS + Access-Based Enumeration (ABE) e installazione SIEM Wazuh 4.14 all-in-one.</p>
+                </article>
+
+                <!-- 08/10 -->
+                <article class="tl-item bg-soc-card border border-soc-border rounded-xl p-5 hover:border-soc-up/50 transition-all" data-cat="siem">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-soc-up/15 text-soc-up">08/10</span>
+                        <span class="font-mono text-[10px] text-gray-400">SIEM & Detection</span>
+                    </div>
+                    <h3 class="font-bold text-white text-base mb-2">Agent, Audit, FIM & Hardening</h3>
+                    <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">Agent Wazuh su DC01, 17 sottocategorie di audit via GPO, FIM real-time su NTDS e SYSVOL, triage Event ID 4624/4720/4722 su MITRE ATT&CK e allow-list su pfSense.</p>
+                </article>
+
+                <!-- 09/10 -->
+                <article class="tl-item bg-soc-card border border-soc-border rounded-xl p-5 hover:border-soc-alert/50 transition-all" data-cat="siem">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-soc-alert/15 text-soc-alert">09/10</span>
+                        <span class="font-mono text-[10px] text-gray-400">SIEM & Detection</span>
+                    </div>
+                    <h3 class="font-bold text-white text-base mb-2">Attacco/Difesa & Syslog Relay</h3>
+                    <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">Simulazione autorizzata da [ATTACKER-LAB] (nmap, hydra RDP) con regola 60204 (lvl 10); deploy VM rsyslog relay con alert 87702 (lvl 10) su raffica di 41 blocchi firewall.</p>
+                </article>
+
+                <!-- 13-14/10 -->
+                <article class="tl-item bg-soc-card border border-soc-border rounded-xl p-5 hover:border-soc-warn/50 transition-all" data-cat="dash">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-soc-warn/15 text-soc-warn">13–14/10</span>
+                        <span class="font-mono text-[10px] text-gray-400">Dashboard</span>
+                    </div>
+                    <h3 class="font-bold text-white text-base mb-2">Dashboard Grafana & OpenSearch</h3>
+                    <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">Collegamento Grafana a Wazuh con verifica incrociata dei conteggi, creazione dashboard personale Security Alerts per postazione e wall board SOC a semaforo.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- 6. CASO STUDIO: ATTACCO SIMULATO & DETECTION (MITRE ATT&CK) -->
+        <section id="caso-studio" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="font-mono text-xs uppercase tracking-widest text-soc-alert">Kill Chain Testata in Ambiente Isolato</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Caso Studio: Attacco Simulato & Detection</h2>
+                <p class="text-gray-400 mt-3 max-w-2xl mx-auto text-sm sm:text-base">
+                    Esercitazione autorizzata da <span class="font-mono text-soc-alert">[ATTACKER-LAB]</span> verso <span class="font-mono text-soc-cyan">ENDPOINT-01</span> per validare segmentazione, correlazione SIEM e principio del minimo privilegio.
+                </p>
+            </div>
+
+            <div class="bg-soc-card border border-soc-border rounded-2xl p-6 sm:p-8">
+                <!-- Tabs 4 Fasi -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+                    <button onclick="selectMitreStep(1)" id="mitre-tab-1" class="mitre-tab text-left p-4 rounded-xl bg-soc-bg border-2 border-soc-cyan transition-all">
+                        <div class="font-mono text-xs text-soc-cyan font-bold">FASE 01 • T1046</div>
+                        <div class="font-bold text-white text-sm mt-1">Ricognizione</div>
+                    </button>
+                    <button onclick="selectMitreStep(2)" id="mitre-tab-2" class="mitre-tab text-left p-4 rounded-xl bg-soc-bg border border-soc-border hover:border-soc-alert/60 transition-all">
+                        <div class="font-mono text-xs text-soc-alert font-bold">FASE 02 • T1110</div>
+                        <div class="font-bold text-white text-sm mt-1">Brute Force RDP</div>
+                    </button>
+                    <button onclick="selectMitreStep(3)" id="mitre-tab-3" class="mitre-tab text-left p-4 rounded-xl bg-soc-bg border border-soc-border hover:border-soc-warn/60 transition-all">
+                        <div class="font-mono text-xs text-soc-warn font-bold">FASE 03 • T1078</div>
+                        <div class="font-bold text-white text-sm mt-1">Credenziale Negata</div>
+                    </button>
+                    <button onclick="selectMitreStep(4)" id="mitre-tab-4" class="mitre-tab text-left p-4 rounded-xl bg-soc-bg border border-soc-border hover:border-soc-up/60 transition-all">
+                        <div class="font-mono text-xs text-soc-up font-bold">FASE 04 • CONTENUTO</div>
+                        <div class="font-bold text-white text-sm mt-1">Lateral Movement</div>
+                    </button>
+                </div>
+
+                <!-- Contenuto Fase Selezionata -->
+                <div id="mitre-panel" class="bg-soc-bg border border-soc-border rounded-xl p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <h3 id="mitre-title" class="text-lg sm:text-xl font-bold text-white">1. Ricognizione di Rete (MITRE ATT&CK T1046)</h3>
+                        <span id="mitre-badge" class="px-3 py-1 rounded-full text-xs font-mono bg-soc-cyan/15 text-soc-cyan border border-soc-cyan/40">FILTRATO DA PFSENSE & DEFENDER</span>
+                    </div>
+                    <p id="mitre-desc" class="text-gray-300 text-sm sm:text-base leading-relaxed mb-4">
+                        Scansione <span class="font-mono text-white">nmap</span> lanciata da <span class="font-mono text-soc-alert">[ATTACKER-LAB]</span> verso la subnet delle postazioni. La segmentazione di pfSense ha inizialmente oscurato il bersaglio; anche dopo l'apertura controllata di una regola temporanea di test, il firewall di Windows Defender ha filtrato tutte le porte non necessarie.
+                    </p>
+                    <div id="mitre-evidence" class="font-mono text-xs text-gray-400 bg-soc-card border border-soc-border rounded-lg p-3.5">
+                        Evidenza SIEM / Firewall: Blocchetti registrati su [FW-PERIMETER] e correlati tramite [SYSLOG-RELAY] su [SIEM-NODE].
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. DASHBOARD SOC INTERATTIVA (STILE GRAFANA / WAZUH) -->
+        <section id="dashboard-soc" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-widest text-soc-cyan">Wazuh 4.14 • OpenSearch • Grafana</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Dashboard SOC Interattiva</h2>
+                </div>
+                <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-soc-card border border-soc-up/40 text-xs font-mono text-soc-up">
+                    <i data-lucide="shield-check" class="w-4 h-4"></i>
+                    Dati reali di laboratorio sanificati • [IP-MASKED]
+                </div>
+            </div>
+
+            <!-- Banner KPI a Semaforo -->
+            <div class="grid grid-cols-2 lg:grid-cols-5 gap-4 mb-6">
+                <div class="bg-soc-card border border-soc-border rounded-xl p-4">
+                    <div class="text-[11px] font-mono text-gray-400">EVENTI TOTALI LAB (OPENSEARCH)</div>
+                    <div class="text-3xl font-mono font-bold text-sky-400 mt-1">8.521</div>
+                </div>
+                <div class="bg-soc-card border border-soc-border rounded-xl p-4">
+                    <div class="text-[11px] font-mono text-gray-400">ALERT 24H (WAZUH)</div>
+                    <div class="text-3xl font-mono font-bold text-soc-up mt-1">479</div>
+                </div>
+                <div class="bg-soc-card border border-soc-alert/40 rounded-xl p-4">
+                    <div class="text-[11px] font-mono text-gray-400">ALERT CRITICI (LVL ≥ 12)</div>
+                    <div class="text-3xl font-mono font-bold text-soc-alert mt-1">55</div>
+                </div>
+                <div class="bg-soc-card border border-soc-alert/60 bg-soc-alert/10 rounded-xl p-4">
+                    <div class="text-[11px] font-mono text-red-200">EVENTI CRITICI GRAFANA (LVL ≥ 10)</div>
+                    <div class="text-3xl font-mono font-bold text-white mt-1">8</div>
+                </div>
+                <div class="col-span-2 lg:col-span-1 bg-soc-card border border-soc-up/40 rounded-xl p-4 flex flex-col justify-between">
+                    <div class="text-[11px] font-mono text-gray-400 mb-2">STATO POSTAZIONI</div>
+                    <div class="space-y-1.5 font-mono text-xs">
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-300">ENDPOINT-01</span>
+                            <span class="px-2 py-0.5 rounded bg-soc-up/20 text-soc-up font-bold">UP</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-300">ENDPOINT-02</span>
+                            <span class="px-2 py-0.5 rounded bg-soc-up/20 text-soc-up font-bold">UP</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-300">DC01</span>
+                            <span class="px-2 py-0.5 rounded bg-soc-up/20 text-soc-up font-bold">UP</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grafici Interattivi (Chart.js) -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-6">
+                <!-- Timeline 24h -->
+                <div class="lg:col-span-2 bg-soc-card border border-soc-border rounded-xl p-5">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-mono text-xs sm:text-sm font-semibold text-white">Andamento Alert nel Tempo (Timeline 24h)</h3>
+                        <span class="text-[11px] font-mono text-gray-400">Picchi di attività rilevati</span>
+                    </div>
+                    <div class="h-60">
+                        <canvas id="timelineChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Donut Distribuzione Agenti -->
+                <div class="bg-soc-card border border-soc-border rounded-xl p-5">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-mono text-xs sm:text-sm font-semibold text-white">Distribuzione Alert per Agente</h3>
+                        <span class="text-[11px] font-mono text-gray-400">Endpoint Lab</span>
+                    </div>
+                    <div class="h-60 flex items-center justify-center">
+                        <canvas id="agentDonutChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Top Security Events (Barre Orizzontali) -->
+            <div class="bg-soc-card border border-soc-border rounded-xl p-5 mb-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="font-mono text-xs sm:text-sm font-semibold text-white">Top Security Events</h3>
+                    <span class="text-[11px] font-mono text-gray-400">Conteggio eventi sanificati</span>
+                </div>
+                <div class="h-64">
+                    <canvas id="topEventsChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Tabella Investigativa Alert Filtrabile -->
+            <div class="bg-soc-card border border-soc-border rounded-xl p-5">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
+                    <h3 class="font-mono text-sm font-semibold text-white flex items-center gap-2">
+                        <i data-lucide="terminal" class="w-4 h-4 text-soc-cyan"></i>
+                        Tabella Investigativa Alert
+                    </h3>
+
+                    <!-- Controlli Ricerca & Filtri -->
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <div class="relative flex-1 sm:flex-none">
+                            <i data-lucide="search" class="w-3.5 h-3.5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                            <input id="alert-search" type="text" placeholder="Cerca regola, MITRE, host..." class="w-full sm:w-56 pl-8 pr-3 py-1.5 rounded-lg bg-soc-bg border border-soc-border text-xs font-mono text-white placeholder-gray-500 focus:outline-none focus:border-soc-cyan">
+                        </div>
+
+                        <select id="severity-filter" class="px-3 py-1.5 rounded-lg bg-soc-bg border border-soc-border text-xs font-mono text-gray-200 focus:outline-none focus:border-soc-cyan">
+                            <option value="all">Gravità: Tutti</option>
+                            <option value="critico">Critici (Lvl ≥ 12)</option>
+                            <option value="alto">Alti (Lvl 8–11)</option>
+                            <option value="medio">Medi (Lvl 4–7)</option>
+                        </select>
+
+                        <select id="host-filter" class="px-3 py-1.5 rounded-lg bg-soc-bg border border-soc-border text-xs font-mono text-gray-200 focus:outline-none focus:border-soc-cyan">
+                            <option value="all">Host: Tutti</option>
+                            <option value="DC01">DC01</option>
+                            <option value="ENDPOINT-01">ENDPOINT-01</option>
+                            <option value="ENDPOINT-02">ENDPOINT-02</option>
+                            <option value="FW-PERIMETER">FW-PERIMETER</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-soc-border text-[11px] font-mono text-gray-400 uppercase">
+                                <th class="py-3 px-3">Timestamp</th>
+                                <th class="py-3 px-3">Host [Sanificato]</th>
+                                <th class="py-3 px-3">Regola / Descrizione</th>
+                                <th class="py-3 px-3">Livello</th>
+                                <th class="py-3 px-3">Tecnica MITRE ATT&CK</th>
+                                <th class="py-3 px-3">Stato Triage</th>
+                            </tr>
+                        </thead>
+                        <tbody id="alerts-tbody" class="text-xs font-mono divide-y divide-soc-border/60">
+                            <!-- Popolato dinamicamente da JS -->
+                        </tbody>
+                    </table>
+                </div>
+                <div id="no-alerts-msg" class="hidden text-center py-8 text-xs font-mono text-gray-500">
+                    Nessun alert corrisponde ai filtri selezionati.
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. STACK TECNOLOGICO & COMPETENZE -->
+        <section id="competenze" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="font-mono text-xs uppercase tracking-widest text-soc-cyan">Hard Skills & Metodologia</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Stack Tecnologico & Competenze</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Colonna 1 -->
+                <div class="bg-soc-card border border-soc-border rounded-xl p-6">
+                    <div class="flex items-center gap-2.5 mb-4">
+                        <i data-lucide="radar" class="w-5 h-5 text-soc-cyan"></i>
+                        <h3 class="font-bold text-white text-base">SIEM & Monitoring</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2 font-mono text-xs">
+                        <span class="px-2.5 py-1 rounded-md bg-soc-bg border border-soc-border text-gray-300">Wazuh 4.14</span>
+                        <span class="px-2.5 py-1 rounded-md bg-soc-bg border border-soc-border text-gray-300">Grafana</span>
+                        <span class="px-2.5 py-1 rounded-md bg-soc-bg border border-soc-border text-gray-300">OpenSearch</span>
+                        <span class="px-2.5 py-1 rounded-md bg-soc-bg border border-soc-border text-gray-300">Rsyslog</span>
+                        <span class="px-2.5 py-1 rounded-md bg-soc-bg border border-soc-border text-gray-300">Sysmon</span>
+                        <span class="px-2.5 py-1 rounded-md bg-soc-bg border border-soc-border text-gray-300">Event ID Windows</span>
+                        <span class="px-2.5 py-1 rounded-md bg-soc-bg border border-soc-cyan/40 text-soc-cyan">Triage L1</span>
+                    </div>
+                </div>
+
+                <!-- Colonna 2 -->
+                <div class="bg-soc-card border border-soc-border rounded-xl p-6">
+                    <div class="flex items-center gap-2.5 mb-4">
+                        <i data-lucide="flame" class="w-5 h-5 text-soc-warn"></i>
+                        <h3 class="font-bold text-white text-base">Network & Security</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2 font-mono text-xs">
+                        <span class="px-2.5 py-1 rounded-md bg-soc-bg border border-soc-border text-gray-300">pfSense 2.8.1</span>
+                        <span class="px-2.5 py-1 rounded-md bg-soc-bg border border-soc-border text-gray-300">Segmentazione LAN/Server</span>
+                        <span class="px-2.5 py-1 rounded-md bg-soc-bg border border-soc-border text-gray-300">Firewalling Stateful</span>
+                        <span class="px-2.5 py-1 rounded-md bg-soc-bg border border-soc-border text-gray-300">DNS / DHCP / NTP</span>
+                        <span class="px-2.5 py-1 rounded-md bg-soc-bg border border-soc-border text-gray-300">WireGuard VPN</span>
+                    </div>
+                </div>
+
+                <!-- Colonna 3 -->
+                <div class="bg-soc-card border border-soc-border rounded-xl p-6">
+                    <div class="flex items-center gap-2.5 mb-4">
+                        <i data-lucide="server" class="w-5 h-5 text-soc-violet"></i>
+                        <h3 class="font-bold text-white text-base">Systems & Identity</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2 font-mono text-xs">
+                        <span class="px-2.5 py-1 rounded-md bg-soc-bg border border-soc-border text-gray-300">Proxmox VE 9</span>
+                        <span class="px-2.5 py-1 rounded-md bg-soc-bg border border-soc-border text-gray-300">Windows Server 2022</span>
+                        <span class="px-2.5 py-1 rounded-md bg-soc-bg border border-soc-border text-gray-300">Active Directory (AD DS)</span>
+                        <span class="px-2.5 py-1 rounded-md bg-soc-bg border border-soc-border text-gray-300">GPO</span>
+                        <span class="px-2.5 py-1 rounded-md bg-soc-bg border border-soc-border text-gray-300">NTFS & ABE</span>
+                        <span class="px-2.5 py-1 rounded-md bg-soc-bg border border-soc-border text-gray-300">Ubuntu Server 24.04</span>
+                        <span class="px-2.5 py-1 rounded-md bg-soc-bg border border-soc-border text-gray-300">ZFS & Backup SHA-256</span>
+                    </div>
+                </div>
+
+                <!-- Colonna 4 -->
+                <div class="bg-soc-card border border-soc-border rounded-xl p-6">
+                    <div class="flex items-center gap-2.5 mb-4">
+                        <i data-lucide="award" class="w-5 h-5 text-soc-up"></i>
+                        <h3 class="font-bold text-white text-base">Certificazioni & Metodo</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2 font-mono text-xs">
+                        <span class="px-2.5 py-1 rounded-md bg-soc-bg border border-soc-cyan/40 text-soc-cyan">CompTIA Security+</span>
+                        <span class="px-2.5 py-1 rounded-md bg-soc-bg border border-soc-border text-gray-300">MITRE ATT&CK</span>
+                        <span class="px-2.5 py-1 rounded-md bg-soc-bg border border-soc-border text-gray-300">File Integrity Monitoring (FIM)</span>
+                        <span class="px-2.5 py-1 rounded-md bg-soc-bg border border-soc-border text-gray-300">Hardening</span>
+                        <span class="px-2.5 py-1 rounded-md bg-soc-bg border border-soc-up/40 text-soc-up">Data Masking & GDPR</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 9. CONTATTI & FOOTER -->
+    <footer id="contatti" class="border-t border-soc-border bg-soc-card/60 py-16 px-4 sm:px-6 lg:px-8 mt-10">
+        <div class="max-w-4xl mx-auto text-center">
+            <span class="font-mono text-xs uppercase tracking-widest text-soc-cyan">Contatti Professionali</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-2 mb-4">Disponibile per Opportunità Junior SOC Analyst</h2>
+            <p class="text-gray-400 text-sm sm:text-base max-w-2xl mx-auto mb-8">
+                Se fai parte di un team SOC o stai cercando una figura Junior motivata, metodica e con esperienza pratica su SIEM, Active Directory e rete segmentata a <strong class="text-white">Roma, Italia</strong>, sarò felice di conoscerti su LinkedIn.
+            </p>
+
+            <a href="https://www.linkedin.com/in/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-soc-cyan text-soc-bg font-bold text-sm sm:text-base hover:bg-cyan-400 transition-all shadow-lg shadow-soc-cyan/20">
+                <i data-lucide="linkedin" class="w-5 h-5"></i>
+                Visita il mio Profilo LinkedIn
+            </a>
+
+            <div class="mt-12 pt-6 border-t border-soc-border/70 text-xs font-mono text-gray-500 space-y-2">
+                <p>Conformità & Privacy: tutti i dati, i log e gli schemi presenti in questo portfolio derivano da un ambiente di laboratorio isolato (lab.internal). Nessun IP reale, credenziale o dato personale sensibile è esposto.</p>
+                <p>© 2026 Nicoleta // Junior SOC Analyst — Roma, Italia</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT INTERATTIVO -->
+    <script>
+        // Inizializzazione icone Lucide
+        lucide.createIcons();
+
+        // Menu Mobile
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+        // 1. ARCHITETTURA INTERATTIVA (CLICK NODI & HIGHLIGHT FLUSSI)
+        const archData = {
+            wan: {
+                title: 'Router 4G Uplink [SUBNET-WAN]',
+                badge: '[IP-MASKED] • Uplink Esterno',
+                desc: 'Fornisce la connettività esterna al laboratorio isolato, consentendo esclusivamente gli aggiornamenti di sistema autorizzati attraverso il firewall perimetrale.'
+            },
+            fw: {
+                title: 'Firewall pfSense 2.8.1 [FW-PERIMETER]',
+                badge: 'Gateway • DNS • DHCP • [VPN-TUNNEL]',
+                desc: 'Separa logicamente [SUBNET-LAN] e [SUBNET-SERVER]. Applica regole stateful per impedire connessioni iniziate dai server verso gli endpoint e inoltra i log di blocco al Syslog Relay su UDP 514.'
+            },
+            ep1: {
+                title: 'ENDPOINT-01 (Windows 11 Pro)',
+                badge: '[SUBNET-LAN] • [IP-MASKED]',
+                desc: 'Postazione operativa in dominio lab.internal con Wazuh Agent attivo (invio log TCP 1514/1515). Utilizzata per testare GPO differenziate e come bersaglio controllato nella simulazione brute-force RDP.'
+            },
+            ep2: {
+                title: 'ENDPOINT-02 + Grafana [DASHBOARD-NODE]',
+                badge: '[SUBNET-LAN] • [IP-MASKED]',
+                desc: 'Postazione operativa Windows 11 Pro monitorata con Wazuh Agent. Ospita l’istanza locale di Grafana collegata all’indexer di Wazuh per la visualizzazione dei KPI e del Wall Board SOC.'
+            },
+            dc1: {
+                title: 'DC01 — Primary Domain Controller',
+                badge: '[SUBNET-SERVER] • [IP-MASKED]',
+                desc: 'Windows Server 2022 con ruoli AD DS, DNS, 5 ruoli FSMO e SMB Share protetta da permessi NTFS + ABE. Monitorato tramite Wazuh Agent, 17 sottocategorie di audit GPO e FIM su NTDS/SYSVOL.'
+            },
+            dc2: {
+                title: 'DC02 — Additional Domain Controller',
+                badge: '[SUBNET-SERVER] • [IP-MASKED]',
+                desc: 'Domain Controller aggiuntivo in replica bidirezionale con DC01 per garantire continuità operativa e ridondanza del servizio DNS e Active Directory.'
+            },
+            siem: {
+                title: 'SIEM-NODE — Wazuh 4.14 All-in-One',
+                badge: '[SUBNET-SERVER] • [IP-MASKED]',
+                desc: 'Cuore del monitoraggio SOC L1 (Wazuh Manager, OpenSearch Indexer, Dashboard). Riceve telemetria dagli agent Windows (TCP 1514/1515) e log firewall dal Syslog Relay (TCP 514).'
+            },
+            syslog: {
+                title: 'SYSLOG-RELAY — VM Dedicata rsyslog',
+                badge: '[SUBNET-SERVER] • [IP-MASKED]',
+                desc: 'Riceve i log di pfSense su UDP 514, li salva localmente e li inoltra in modo affidabile a SIEM-NODE su TCP 514 con coda su disco, evitando la perdita di eventi.'
+            }
+        };
+
+        function selectArchNode(key) {
+            document.querySelectorAll('.arch-node').forEach(el => el.classList.remove('node-active'));
+            const target = document.getElementById('node-' + key);
+            if (target) target.classList.add('node-active');
+
+            const info = archData[key];
+            if (info) {
+                document.getElementById('arch-detail-title').textContent = info.title;
+                document.getElementById('arch-detail-badge').textContent = info.badge;
+                document.getElementById('arch-detail-desc').textContent = info.desc;
+            }
+        }
+
+        function highlightFlow(flowNum) {
+            // Reset classi flow
+            document.querySelectorAll('.arch-node').forEach(el => {
+                el.classList.remove('flow-highlight-1', 'flow-highlight-2', 'flow-highlight-3');
+            });
+
+            if (flowNum === 1) {
+                ['node-ep1', 'node-ep2', 'node-dc1', 'node-siem'].forEach(id => {
+                    document.getElementById(id).classList.add('flow-highlight-1');
+                });
+                document.getElementById('arch-detail-title').textContent = 'Flusso 1: Agent Windows → Wazuh SIEM (TCP 1514/1515)';
+                document.getElementById('arch-detail-badge').textContent = 'Telemetria Endpoint & DC';
+                document.getElementById('arch-detail-desc').textContent = 'Gli agent Wazuh installati su ENDPOINT-01, ENDPOINT-02 e DC01 inviano in modo cifrato Event ID Windows, telemetria Sysmon e alert FIM verso SIEM-NODE.';
+            } else if (flowNum === 2) {
+                ['node-fw', 'node-syslog'].forEach(id => {
+                    document.getElementById(id).classList.add('flow-highlight-2');
+                });
+                document.getElementById('arch-detail-title').textContent = 'Flusso 2: pfSense Firewall → Syslog Relay (UDP 514)';
+                document.getElementById('arch-detail-badge').textContent = 'Log Perimetrali';
+                document.getElementById('arch-detail-desc').textContent = 'Il firewall [FW-PERIMETER] invia i log di blocco e le connessioni filtrate alla VM dedicata [SYSLOG-RELAY] su porta UDP 514.';
+            } else if (flowNum === 3) {
+                ['node-syslog', 'node-siem'].forEach(id => {
+                    document.getElementById(id).classList.add('flow-highlight-3');
+                });
+                document.getElementById('arch-detail-title').textContent = 'Flusso 3: Syslog Relay → Wazuh SIEM (TCP 514 con coda su disco)';
+                document.getElementById('arch-detail-badge').textContent = 'Inoltro Affidabile';
+                document.getElementById('arch-detail-desc').textContent = 'La VM [SYSLOG-RELAY] inoltra i log normalizzati a [SIEM-NODE] su TCP 514 con coda su disco, permettendo la correlazione delle raffiche di blocchi (es. regola 87702).';
+            }
+        }
+
+        // 2. FILTRO TIMELINE
+        function filterTimeline(category, btn) {
+            document.querySelectorAll('.tl-item').forEach(item => {
+                if (category === 'all' || item.dataset.cat === category) {
+                    item.style.display = '';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+            document.querySelectorAll('.tl-filter').forEach(b => {
+                b.classList.remove('bg-soc-cyan', 'text-soc-bg', 'font-semibold');
+                b.classList.add('bg-soc-card', 'text-gray-300', 'border', 'border-soc-border');
+            });
+            btn.classList.remove('bg-soc-card', 'text-gray-300', 'border', 'border-soc-border');
+            btn.classList.add('bg-soc-cyan', 'text-soc-bg', 'font-semibold');
+        }
+
+        // 3. CASO STUDIO MITRE ATT&CK
+        const mitreSteps = {
+            1: {
+                title: '1. Ricognizione di Rete (MITRE ATT&CK T1046)',
+                badge: 'FILTRATO DA PFSENSE & DEFENDER',
+                badgeClass: 'bg-soc-cyan/15 text-soc-cyan border-soc-cyan/40',
+                desc: 'Scansione nmap lanciata da [ATTACKER-LAB] verso ENDPOINT-01. La segmentazione di pfSense ha inizialmente oscurato il bersaglio; anche dopo l’apertura controllata di una regola temporanea di test, Windows Defender Firewall ha filtrato tutte le porte non necessarie.',
+                evidence: 'Evidenza: Log di blocco su [FW-PERIMETER] inviati tramite [SYSLOG-RELAY] e verificati su [SIEM-NODE].'
+            },
+            2: {
+                title: '2. Brute Force RDP (MITRE ATT&CK T1110)',
+                badge: 'RILEVATO • REGOLA WAZUH 60204 (LVL 10)',
+                badgeClass: 'bg-soc-alert/15 text-soc-alert border-soc-alert/40',
+                desc: 'Attacco a dizionario eseguito con hydra sul servizio RDP esposto per il test. Il SIEM ha registrato la deviazione dalla baseline (16 eventi Windows 4625 — Logon fallito) correlandoli nella regola 60204 "Multiple Windows Logon Failures" di livello 10.',
+                evidence: 'Evidenza: 16x Event ID 4625 correlati su [SIEM-NODE] • Origine: [ATTACKER-LAB] [IP-MASKED] → ENDPOINT-01.'
+            },
+            3: {
+                title: '3. Credenziale Valida Negata (MITRE ATT&CK T1078)',
+                badge: 'BLOCCATO • MINIMO PRIVILEGIO',
+                badgeClass: 'bg-soc-warn/15 text-soc-warn border-soc-warn/40',
+                desc: 'Nonostante l’individuazione di una credenziale valida (evento Windows 4624), l’accesso remoto è stato rifiutato automaticamente dal sistema perché l’account non apparteneva al gruppo autorizzato "Remote Desktop Users".',
+                evidence: 'Evidenza: Verifica combinata di autenticazione e negazione autorizzazione RDP nei log di sicurezza di ENDPOINT-01.'
+            },
+            4: {
+                title: '4. Contenimento Lateral Movement (SMB TCP 445)',
+                badge: 'CONTENUTO & RIPRISTINATO',
+                badgeClass: 'bg-soc-up/15 text-soc-up border-soc-up/40',
+                desc: 'Il successivo tentativo di spostamento laterale via SMB (porta TCP 445) è stato bloccato dal firewall host della postazione. Tutti i log sono stati validati sul SIEM e le regole temporanee di test sono state immediatamente ripristinate.',
+                evidence: 'Evidenza: Difesa in profondità validata (segmentazione + firewall host + minimo privilegio). Ambiente lab ripristinato.'
+            }
+        };
+
+        function selectMitreStep(num) {
+            document.querySelectorAll('.mitre-tab').forEach(t => {
+                t.classList.remove('border-2', 'border-soc-cyan', 'border-soc-alert', 'border-soc-warn', 'border-soc-up');
+                t.classList.add('border', 'border-soc-border');
+            });
+            const activeTab = document.getElementById('mitre-tab-' + num);
+            const borderColors = { 1: 'border-soc-cyan', 2: 'border-soc-alert', 3: 'border-soc-warn', 4: 'border-soc-up' };
+            activeTab.classList.remove('border', 'border-soc-border');
+            activeTab.classList.add('border-2', borderColors[num]);
+
+            const s = mitreSteps[num];
+            document.getElementById('mitre-title').textContent = s.title;
+            const badge = document.getElementById('mitre-badge');
+            badge.textContent = s.badge;
+            badge.className = 'px-3 py-1 rounded-full text-xs font-mono border ' + s.badgeClass;
+            document.getElementById('mitre-desc').textContent = s.desc;
+            document.getElementById('mitre-evidence').textContent = s.evidence;
+        }
+
+        // 4. TABELLA INVESTIGATIVA ALERT (DATI SANIFICATI)
+        const alertsData = [
+            { ts: '2026-10-13 12:56:50', host: 'ENDPOINT-02', desc: 'Executable file dropped in monitored folder (Sysmon)', level: 15, mitre: 'T1105 - Ingress Tool Transfer', triage: 'Analizzato (Lab)' },
+            { ts: '2026-10-14 11:27:54', host: 'ENDPOINT-02', desc: 'Application Compatibility Database launched', level: 12, mitre: 'T1546.011 - Application Shimming', triage: 'Verificato' },
+            { ts: '2026-10-09 13:45:12', host: 'ENDPOINT-01', desc: 'Rule 60204: Multiple Windows Logon Failures (RDP) da [IP-MASKED]', level: 10, mitre: 'T1110 - Brute Force', triage: 'Contenuto' },
+            { ts: '2026-10-09 18:53:18', host: 'FW-PERIMETER', desc: 'Rule 87702: Multiple pfSense firewall blocks (41 tentativi) da [IP-MASKED]', level: 10, mitre: 'T1046 - Network Service Discovery', triage: 'Bloccato' },
+            { ts: '2026-10-13 11:41:54', host: 'ENDPOINT-02', desc: 'Vulnerability alert rilevato su scanner di rete locale', level: 10, mitre: 'T1046 - Network Service Discovery', triage: 'Documentato' },
+            { ts: '2026-10-12 10:15:30', host: 'DC01', desc: 'FIM: Registry Value Entry Deleted / Checksum Changed', level: 5, mitre: 'T1112 - Modify Registry', triage: 'Benigno (Test)' },
+            { ts: '2026-10-12 09:42:11', host: 'DC01', desc: 'Windows Account Management (Event ID 4720 / 4722)', level: 5, mitre: 'T1136 - Create Account', triage: 'Autorizzato' },
+            { ts: '2026-10-13 11:50:44', host: 'ENDPOINT-01', desc: 'Service startup type was changed', level: 4, mitre: 'T1543 - Create/Modify System Process', triage: 'Verificato' }
+        ];
+
+        function renderAlertsTable() {
+            const query = document.getElementById('alert-search').value.toLowerCase();
+            const sev = document.getElementById('severity-filter').value;
+            const host = document.getElementById('host-filter').value;
+            const tbody = document.getElementById('alerts-tbody');
+            const noMsg = document.getElementById('no-alerts-msg');
+
+            const filtered = alertsData.filter(a => {
+                const matchQuery = (a.desc + ' ' + a.mitre + ' ' + a.host + ' ' + a.triage).toLowerCase().includes(query);
+                const matchHost = host === 'all' || a.host === host;
+                let matchSev = true;
+                if (sev === 'critico') matchSev = a.level >= 12;
+                else if (sev === 'alto') matchSev = a.level >= 8 && a.level <= 11;
+                else if (sev === 'medio') matchSev = a.level >= 4 && a.level <= 7;
+                return matchQuery && matchHost && matchSev;
+            });
+
+            tbody.innerHTML = '';
+            if (filtered.length === 0) {
+                noMsg.classList.remove('hidden');
+                return;
+            }
+            noMsg.classList.add('hidden');
+
+            filtered.forEach(a => {
+                let lvlBadge = 'bg-soc-warn/20 text-soc-warn border-soc-warn/40';
+                if (a.level >= 12) lvlBadge = 'bg-soc-alert/20 text-soc-alert border-soc-alert/40';
+                else if (a.level >= 8) lvlBadge = 'bg-orange-500/20 text-orange-300 border-orange-500/40';
+
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-gray-800/40 transition-colors';
+                tr.innerHTML = `
+                    <td class="py-3 px-3 text-gray-400 whitespace-nowrap">${a.ts}</td>
+                    <td class="py-3 px-3 text-soc-cyan font-semibold whitespace-nowrap">${a.host}</td>
+                    <td class="py-3 px-3 text-gray-200 font-sans">${a.desc}</td>
+                    <td class="py-3 px-3"><span class="px-2 py-0.5 rounded border ${lvlBadge} font-bold">${a.level}</span></td>
+                    <td class="py-3 px-3 text-violet-300 whitespace-nowrap">${a.mitre}</td>
+                    <td class="py-3 px-3"><span class="px-2 py-0.5 rounded bg-soc-up/15 text-soc-up border border-soc-up/30 whitespace-nowrap">${a.triage}</span></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        document.getElementById('alert-search').addEventListener('input', renderAlertsTable);
+        document.getElementById('severity-filter').addEventListener('change', renderAlertsTable);
+        document.getElementById('host-filter').addEventListener('change', renderAlertsTable);
+
+        // 5. GRAFICI CHART.JS STILE GRAFANA
+        window.addEventListener('DOMContentLoaded', () => {
+            renderAlertsTable();
+
+            const commonGrid = { color: 'rgba(31, 41, 55, 0.5)' };
+            const commonTicks = { color: '#9ca3af', font: { family: 'JetBrains Mono', size: 10 } };
+
+            // Grafico 1: Andamento Alert nel Tempo (24h)
+            new Chart(document.getElementById('timelineChart'), {
+                type: 'line',
+                data: {
+                    labels: ['12:00', '14:00', '16:00', '18:00', '20:00', '22:00', '00:00', '03:00', '06:00', '09:00', '11:00'],
+                    datasets: [{
+                        label: 'Alert Wazuh (24h)',
+                        data: [220, 45, 38, 235, 62, 18, 12, 15, 24, 510, 88],
+                        borderColor: '#06b6d4',
+                        backgroundColor: 'rgba(6, 182, 212, 0.15)',
+                        borderWidth: 2,
+                        fill: true,
+                        tension: 0.35,
+                        pointRadius: 3,
+                        pointBackgroundColor: '#06b6d4'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { grid: commonGrid, ticks: commonTicks },
+                        y: { grid: commonGrid, ticks: commonTicks }
+                    }
+                }
+            });
+
+            // Grafico 2: Distribuzione Alert per Agente (Donut)
+            new Chart(document.getElementById('agentDonutChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['ENDPOINT-01 (59%)', 'ENDPOINT-02 (41%)'],
+                    datasets: [{
+                        data: [59, 41],
+                        backgroundColor: ['#06b6d4', '#8b5cf6'],
+                        borderColor: '#111827',
+                        borderWidth: 3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '66%',
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { color: '#d1d5db', font: { family: 'JetBrains Mono', size: 11 }, padding: 14 }
+                        }
+                    }
+                }
+            });
+
+            // Grafico 3: Top Security Events (Barre Orizzontali)
+            new Chart(document.getElementById('topEventsChart'), {
+                type: 'bar',
+                data: {
+                    labels: [
+                        'Windows User Logoff',
+                        'Windows Logon Success',
+                        'Registry Value Entry Added',
+                        'Registry Key Entry Added',
+                        'Service startup type changed',
+                        'Powershell executable dropped'
+                    ],
+                    datasets: [{
+                        label: 'Eventi',
+                        data: [4056, 3682, 718, 210, 193, 22],
+                        backgroundColor: ['#06b6d4', '#10b981', '#8b5cf6', '#a855f7', '#f59e0b', '#ef4444'],
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { grid: commonGrid, ticks: commonTicks },
+                        y: { grid: { display: false }, ticks: { color: '#e5e7eb', font: { family: 'JetBrains Mono', size: 10 } } }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
